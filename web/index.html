@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>net-netcat — TCP/UDP Stream Relay &amp; Scanner Playground | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 3 — Networking &amp; Protocols</div>
+      <h1>net-netcat</h1>
+      <p class="subtitle">BSD netcat-compatible full-duplex TCP/UDP socket relay, half-close stream splicer, canonical 16-column hex dumper (<code>-x</code>), and zero-I/O port scanner (<code>-zv</code>) in Go 1.27 WebAssembly.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Go 1.27 WASM...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Socket Operation &amp; Payload</span>
+        <span>nc (-l -k -u -z -x -v)</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="http">Raw TCP HTTP + Hex (-x)</button>
+        <button type="button" data-preset="banner">SSH Banner Grab</button>
+        <button type="button" data-preset="udp">UDP Datagram (-u)</button>
+        <button type="button" data-preset="scan">Zero-I/O Scan (-zv 20-26)</button>
+        <button type="button" data-preset="scan-web">Scan Ports 78-82</button>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="mode">Operation Mode</label>
+          <select id="mode">
+            <option value="tcp-relay" selected>TCP Full-Duplex Stream</option>
+            <option value="banner-grab">TCP Service Banner Grab</option>
+            <option value="udp-echo">UDP Datagram (-u)</option>
+            <option value="scan">Zero-I/O Port Range Scan (-z)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="hexFlag">Wire Hex Inspection (-x)</label>
+          <select id="hexFlag">
+            <option value="true" selected>Enabled (16-Byte Hex + ASCII)</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="targetHost">Target Host</label>
+          <input id="targetHost" type="text" value="10.20.0.15" />
+        </div>
+        <div class="field-group">
+          <label for="portSpec">Port or Scan Range (start-end)</label>
+          <input id="portSpec" type="text" value="80" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="stdinPayload">Stdin Stream Payload</label>
+        <textarea id="stdinPayload">GET /healthz HTTP/1.1
+Host: 10.20.0.15
+
+</textarea>
+      </div>
+
+      <button id="runBtn" type="button" class="btn-primary">Execute Socket Session</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Stdout Stream &amp; Bidirectional Hex Dump</span>
+        <span id="modeBadge">tcp-relay</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for Go WebAssembly runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">TX Bytes Sent</div>
+          <div id="mTx" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">RX Bytes Read</div>
+          <div id="mRx" class="metric-val">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/net-netcat">github.com/jmjlabs/net-netcat</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./wasm_exec.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
